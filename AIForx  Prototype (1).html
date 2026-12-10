@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIForx</title>
+<style>
+:root{--bg:#F3F3F3;--pn:#fff;--pn2:#FAFAFA;--bd:#E0E0E0;--tx:#1B1B1B;--mu:#616161;--ac:#0F6CBD;--acs:#E3F0FA;--on:#fff;--hv:#EFEFEF;--am:#9D5D00;--ams:#FFF4CE;--rd:#B10E1C;--rds:#FDE7E9;--gn:#107C10}
+[data-theme=dark]{color-scheme:dark;--bg:#1C1C1C;--pn:#252525;--pn2:#2A2A2A;--bd:#3B3B3B;--tx:#F2F2F2;--mu:#A8A8A8;--ac:#4CC2FF;--acs:#18394E;--on:#0B0B0B;--hv:#333;--am:#FFB94F;--ams:#3D2E10;--rd:#FF8A8A;--rds:#4A1F1F;--gn:#6CCB5F}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:13px/1.4 "Segoe UI Variable","Segoe UI",system-ui,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select{font:inherit;color:inherit}
+.mono,code,pre{font-family:"Cascadia Mono",Consolas,"SF Mono",monospace;font-size:12px}
+.mono,code{direction:ltr;unicode-bidi:isolate}
+.mu{color:var(--mu)}.am{color:var(--am)}.rd{color:var(--rd)}.gn{color:var(--gn)}
+#win{display:grid;grid-template-rows:32px 28px 44px 1fr 24px;height:100vh;min-width:980px}
+.tb{display:flex;align-items:center;gap:8px;padding-inline-start:12px;border-bottom:1px solid var(--bd);font-size:12px}
+.lo{display:grid;place-items:center;inline-size:18px;block-size:18px;border-radius:4px;background:var(--ac);color:var(--on);font-weight:700;font-size:10px}
+.wc{margin-inline-start:auto;display:flex;align-self:stretch}.wc i{display:grid;place-items:center;inline-size:46px;font-style:normal;color:var(--mu)}.wc i:hover{background:var(--hv)}.wc i.x:hover{background:#C42B1C;color:#fff}
+.mb{display:flex;padding:0 4px;border-bottom:1px solid var(--bd)}
+.mw{position:relative}.mb>.mw>button{height:28px;background:none;border:0;padding:0 10px;cursor:pointer;border-radius:4px}.mb>.mw>button:hover{background:var(--hv)}
+.pop{position:absolute;top:28px;inset-inline-start:0;min-inline-size:270px;background:var(--pn);border:1px solid var(--bd);border-radius:6px;box-shadow:0 8px 24px #0004;padding:4px;z-index:20}
+.mi{display:flex;justify-content:space-between;gap:28px;padding:5px 10px;border-radius:4px;cursor:pointer}.mi:hover{background:var(--hv)}.mi kbd{font:inherit;color:var(--mu);direction:ltr}.ms{border-top:1px solid var(--bd);margin:4px 0}
+.tl{display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--pn);border-bottom:1px solid var(--bd)}
+.bt{block-size:30px;padding:0 12px;border:1px solid var(--bd);background:var(--pn);border-radius:4px;cursor:pointer}.bt:hover{background:var(--hv)}.bt.pri{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}.bt.pri:hover{filter:brightness(1.1)}.bt.sm{block-size:26px}.bt:disabled{opacity:.6}
+button:focus-visible,input:focus-visible,select:focus-visible,.g:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sep{inline-size:1px;block-size:22px;background:var(--bd)}
+.sr{margin-inline-start:auto}.sr input{inline-size:290px;block-size:30px;padding:0 10px;border:1px solid var(--bd);border-radius:4px;background:var(--bg)}
+.mn{display:grid;grid-template-columns:232px 1fr;min-height:0}
+aside{background:var(--pn2);border-inline-end:1px solid var(--bd);overflow:auto;padding:6px 0}
+.th{padding:6px 14px;font-weight:600}.tg{padding:12px 14px 4px;color:var(--mu);font-size:11px;font-weight:600}
+.tn{display:flex;justify-content:space-between;padding:4px 14px;cursor:pointer;border-inline-start:3px solid transparent}.tn.i{padding-inline-start:28px}.tn:hover{background:var(--hv)}.tn.on{background:var(--acs);border-inline-start-color:var(--ac)}.tn em{font-style:normal;color:var(--mu)}
+.lgd{margin:12px 14px 0;padding-top:10px;border-top:1px solid var(--bd);color:var(--mu);font-size:12px;line-height:1.9}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--pn)}
+.pg{flex:1;overflow:auto;padding:16px 20px}.pg.paper{background:var(--bg)}
+.strip{display:flex;border:1px solid var(--bd);border-radius:6px;margin-bottom:16px}.strip>div{padding:10px 18px;border-inline-end:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center;gap:2px}.strip>div:last-child{border:0;margin-inline-start:auto}
+.strip b{font-size:20px;font-weight:600;line-height:1.2}.strip span{color:var(--mu);font-size:12px}
+.two{display:grid;grid-template-columns:1.8fr 1fr;gap:20px;align-items:start}.pn h3{margin:0 0 8px;font-size:13px;font-weight:600}.pn+.pn h3:not(:first-child){margin-top:20px}
+.g{inline-size:100%;border-collapse:collapse}
+.g th{position:sticky;top:0;background:var(--pn2);border-bottom:1px solid var(--bd);padding:5px 10px;font-weight:600;text-align:start;white-space:nowrap;user-select:none;cursor:pointer}
+.g td{padding:4px 10px;border-bottom:1px solid var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:280px}.g td.hh{max-inline-size:none}
+.g td:first-child{border-inline-start:2px solid transparent}.g tr.on td{background:var(--acs)}.g tr.on td:first-child{border-inline-start-color:var(--ac)}
+.g tbody tr[onclick]{cursor:pointer}.g tbody tr:hover td{background:var(--hv)}.g tr.on:hover td{background:var(--acs)}
+.fl{display:inline-grid;place-items:center;inline-size:16px;block-size:16px;border-radius:3px;font-size:10px;font-weight:700;margin-inline-end:3px}.fl.a{background:var(--ams);color:var(--am)}.fl.r{background:var(--rds);color:var(--rd)}
+.stc{cursor:pointer;color:var(--am);text-align:center;inline-size:30px}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0}.bar span{inline-size:104px;flex:none}.bar i{display:block;block-size:10px;background:var(--ac);border-radius:2px}.bar em{font-style:normal;color:var(--mu)}
+.mbr{display:inline-block;inline-size:64px;vertical-align:middle;margin-inline-end:6px}.mbr i{display:block;block-size:8px;background:var(--ac);border-radius:2px}
+.fb{display:flex;align-items:center;gap:12px;padding:6px 12px;border-bottom:1px solid var(--bd)}.fb select,.fb input[type=date]{block-size:26px;border:1px solid var(--bd);border-radius:4px;background:var(--bg);padding:0 6px}
+.gw{flex:1;overflow:auto;min-block-size:90px}
+.sp{block-size:5px;cursor:row-resize;background:var(--bd);flex:none}.sp:hover{background:var(--ac)}
+#pv{display:flex;flex-direction:column;min-block-size:120px;flex:none}
+.tabs{display:flex;align-items:center;padding:0 8px;border-bottom:1px solid var(--bd);background:var(--pn2)}.pt{margin-inline-end:auto;padding:6px 4px;font-weight:600}
+.tab{background:none;border:0;padding:6px 14px;border-bottom:2px solid transparent;cursor:pointer}.tab.on{border-bottom-color:var(--ac);font-weight:600}
+.pb{flex:1;overflow:auto;padding:10px 16px}
+.mg{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid var(--bd)}.mg p{margin:0;unicode-bidi:plaintext}.lt{font-style:normal;font-size:10px;border:1px solid var(--bd);border-radius:3px;padding:0 4px;margin-inline-start:4px}
+.nt{margin-top:12px;padding:8px 12px;border-inline-start:3px solid var(--am);background:var(--ams);border-radius:2px}
+.hex{margin:0;line-height:1.65;white-space:pre;direction:ltr;text-align:left}
+.mt td:first-child{color:var(--mu);inline-size:150px}.mt td{white-space:normal;word-break:break-all;max-inline-size:none}
+.sb{display:flex;align-items:center;gap:22px;padding:0 12px;border-top:1px solid var(--bd);background:var(--pn2);font-size:12px;color:var(--mu)}.sb .r{margin-inline-start:auto;display:flex;gap:18px}
+.tlr{display:grid;grid-template-columns:120px 1fr;align-items:center;border-bottom:1px solid var(--bd);block-size:34px}.tlx{position:relative;block-size:100%;direction:ltr}
+.tlx .tk{position:absolute;top:0;bottom:0;border-left:1px dashed var(--bd);padding-left:4px;font-size:11px;color:var(--mu)}
+.dt{position:absolute;top:11px;inline-size:12px;block-size:12px;border-radius:50%;background:var(--ac);transform:translateX(-50%);cursor:pointer;border:2px solid var(--pn);padding:0}.dt.a{background:var(--am)}.dt.r{background:var(--rd)}
+.fb.ropt label{display:flex;gap:6px;align-items:center}
+.sheet{max-inline-size:880px;margin:0 auto;background:#fff;color:#1b1b1b;--tx:#1b1b1b;--mu:#616161;--bd:#ddd;--ac:#0F6CBD;--hv:#f0f0f0;--pn2:#fafafa;--gn:#107C10;padding:40px 48px;box-shadow:0 2px 12px #0003}
+.sheet h3{display:flex;justify-content:space-between;border-bottom:2px solid var(--ac);margin:20px 0 8px;font-size:14px}.sh{display:flex;justify-content:space-between;font-size:20px}
+dialog{inline-size:560px;max-inline-size:94vw;padding:0;border:1px solid var(--bd);border-radius:8px;background:var(--pn);color:var(--tx);box-shadow:0 16px 48px #0006}dialog::backdrop{background:#0007}
+.dh{padding:12px 16px;font-weight:600;font-size:16px;border-bottom:1px solid var(--bd)}.db{padding:8px 16px 14px;max-block-size:70vh;overflow:auto}.df{display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid var(--bd);background:var(--pn2)}
+.f{display:block;margin:10px 0}.f input{display:block;inline-size:100%;block-size:28px;margin-top:4px;border:1px solid var(--bd);border-radius:4px;background:var(--bg);padding:0 8px}.row{display:flex;gap:6px;margin-top:4px}.row input{flex:1;margin:0}.c2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rg{border:1px solid var(--bd);border-radius:6px;padding:4px 12px;margin:8px 0}.rg label{display:flex;gap:10px;padding:6px 0;align-items:flex-start}
+.pbar{block-size:6px;background:var(--hv);border-radius:3px;margin:10px 0 14px}.pbar i{display:block;block-size:100%;inline-size:0;background:var(--ac);border-radius:3px;transition:inline-size .5s}
+.sti{display:flex;gap:10px;padding:4px 0;color:var(--mu)}.sti.run,.sti.ok{color:var(--tx)}.sti.ok u{color:var(--gn)}.sti u{text-decoration:none;inline-size:14px}
+.toast{position:fixed;inset-block-end:34px;inset-inline-start:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:6px;z-index:99}
+@media print{html,body{overflow:visible;height:auto}#win{display:block;height:auto}.tb,.mb,.tl,aside,.sb,.ropt,dialog,.toast{display:none!important}.mn{display:block}.pg{padding:0;overflow:visible;background:#fff}.sheet{box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<div id="win">
+  <div class="tb" id="tbar"></div>
+  <div class="mb" id="mbar"></div>
+  <div class="tl" id="tool"></div>
+  <div class="mn"><aside id="tree"></aside><section id="main"></section></div>
+  <div class="sb" id="stat"></div>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+const T={
+brand:['Local AI Forensics','تحليل أدلة الذكاء الاصطناعي المحلي'],
+scan:['New scan','فحص جديد'],dash:['Dashboard','لوحة التحكم'],evid:['Evidence','الأدلة'],integ:['Chain of custody','سلسلة الحيازة'],report:['Report','التقرير'],
+case:['Case','القضية'],exam:['Examiner','المحقق'],proto:['Prototype with laboratory sample data','نموذج أولي ببيانات مخبرية تجريبية'],
+s_t:['Start a scan','ابدأ الفحص'],s_d:['Choose the evidence source. AIForx opens it read-only and never writes to it.','اختر مصدر الدليل. يفتحه AIForx للقراءة فقط ولا يكتب عليه أبدًا.'],
+src1:['Disk image','صورة قرص'],src1d:['E01 or raw/dd','E01 أو raw/dd'],src2:['Folder copy','نسخة مجلدات'],src2d:['KAPE or manual collection','تجميع KAPE أو يدوي'],src3:['Live system','نظام يعمل'],src3d:['Changes the system, use with care','يغيّر النظام، استخدمه بحذر'],
+path:['Source path','مسار المصدر'],out:['Output folder','مجلد المخرجات'],cn:['Case name','اسم القضية'],en:['Examiner name','اسم المحقق'],go:['Scan Device','فحص الجهاز'],busy:['Scanning','جارٍ الفحص'],
+p_t:['What AIForx does','ما يفعله AIForx'],
+st0:['Open the source read-only and hash it','فتح المصدر للقراءة فقط وحساب بصمته'],st1:['Detect local AI applications','اكتشاف تطبيقات الذكاء الاصطناعي المحلية'],st2:['Locate data in every user profile','تحديد أماكن البيانات في كل مستخدم'],st3:['Copy artifacts and hash each copy','نسخ العناصر وحساب بصمة كل نسخة'],st4:['Parse into one common structure','تحليلها إلى بنية موحدة'],st5:['Check Arabic and English text','فحص النص العربي والإنجليزي'],st6:['Recover images, documents and audio','استرداد الصور والمستندات والصوت'],st7:['Write the audit log','كتابة سجل التدقيق'],
+done:['Scan complete. Results are ready.','اكتمل الفحص. النتائج جاهزة.'],
+seal:['Source integrity verified','تم التحقق من سلامة المصدر'],sealD:['The source hash is the same before and after the scan. Nothing was written to the source.','بصمة المصدر متطابقة قبل الفحص وبعده. لم يُكتب أي شيء على المصدر.'],
+k1:['Applications detected','تطبيقات مكتشفة'],k2:['Evidence items','عناصر الأدلة'],k3:['Recovered from unused space','مستردّة من المساحة غير المستخدمة'],k4:['Sensitive keys, values hidden','مفاتيح حساسة، قيمها مخفية'],
+c1:['Evidence per application','الأدلة لكل تطبيق'],c2:['Evidence by type','الأدلة حسب النوع'],t1:['Detected applications','التطبيقات المكتشفة'],
+h1:['Application','التطبيق'],h2:['Version','الإصدار'],h3:['Data folder','مجلد البيانات'],h4:['Arabic encoding','ترميز العربية'],h5:['After deleting a chat','بعد حذف المحادثة'],
+s:['Text survives','النص باقٍ'],g:['Gone','اختفى نهائيًا'],u:['Not tested','لم يُختبر'],
+chat:['Conversation','محادثة'],media:['Media','وسائط'],log:['Log','سجل'],key:['Key','مفتاح'],rec:['Recovered','مستردّ'],
+q:['Search keyword','ابحث بكلمة'],fa:['All applications','كل التطبيقات'],ft:['All types','كل الأنواع'],fd:['From date','من تاريخ'],cnt:['items','عنصر'],
+src:['Source file','الملف المصدر'],tm:['Time (UTC)','الوقت (UTC)'],enc:['Encoding','الترميز'],hs:['SHA-256','SHA-256'],
+recT:['Recovered from unused space','مستردّ من المساحة غير المستخدمة'],part:['Partial: text not guessed','جزئي: لم يُخمَّن النص'],sens:['Sensitive: value hidden','حساس: القيمة مخفية'],
+none:['No item matches these filters.','لا يوجد عنصر مطابق لهذه المرشحات.'],pick:['Select an item to see its details.','اختر عنصرًا لعرض تفاصيله.'],user:['User','المستخدم'],ai:['AI','الذكاء الاصطناعي'],
+i1:['Source hash before the scan','بصمة المصدر قبل الفحص'],i2:['Source hash after the scan','بصمة المصدر بعد الفحص'],i3:['Hash manifest','سجل البصمات'],i4:['Audit log','سجل التدقيق'],
+ok:['Match','مطابق'],h6:['Evidence item','عنصر الدليل'],h7:['Time','الوقت'],h8:['Action','الإجراء'],h9:['Result','النتيجة'],
+r1:['Forensic report','تقرير الأدلة الجنائية'],pdf:['Export PDF','تصدير PDF'],xls:['Export Excel','تصدير Excel'],r2:['Scan summary','ملخص الفحص'],r3:['Evidence','الأدلة'],r4:['Limitations','القيود'],
+r4t:['AIForx reads what exists in the source. Deleted data is recovered only where the storage format allows it. Memory and encrypted volumes are out of scope.','يقرأ AIForx ما هو موجود في المصدر. تُستردّ البيانات المحذوفة فقط حين يسمح بذلك تنسيق التخزين. الذاكرة والأقراص المشفّرة خارج النطاق.'],
+dk:['Dark mode','الوضع الداكن'],lt:['Light mode','الوضع الفاتح'],
+sub_scan:['Three steps: choose the evidence, enter the case details, then press Scan Device.','ثلاث خطوات: اختر الدليل، أدخل بيانات القضية، ثم اضغط فحص الجهاز.'],
+sub_dash:['A summary of everything AIForx found. Click any card or row to see the evidence behind it.','ملخص لكل ما وجده AIForx. اضغط على أي بطاقة أو صف لعرض الأدلة خلفه.'],
+sub_evid:['Browse every item found. Pick one from the list to read its details.','تصفّح كل العناصر التي وُجدت. اختر عنصرًا من القائمة لقراءة تفاصيله.'],
+sub_integ:['Proof that the evidence was not changed: matching hashes and a record of every action.','إثبات أن الدليل لم يتغيّر: بصمات متطابقة وسجل بكل إجراء.'],
+sub_report:['A bilingual report ready to hand over. Export it as PDF or Excel.','تقرير ثنائي اللغة جاهز للتسليم. صدّره بصيغة PDF أو Excel.'],
+hh:['A hash is a digital fingerprint of the data. If a single byte changes, the fingerprint changes.','البصمة (Hash) هي بصمة رقمية للبيانات. لو تغيّر بايت واحد تتغيّر البصمة.'],
+f0:['What we found','وش وجدنا'],show:['Show evidence','عرض الأدلة'],clr:['Clear filters','مسح المرشحات'],
+f1:['{n} apps still hold deleted chat text on disk.','{n} تطبيقات ما زالت تحتفظ بنص محادثات محذوفة على القرص.'],
+f2:['{n} apps erase deleted chats for good, so nothing can be recovered from them.','{n} تطبيقات تمسح المحادثات المحذوفة نهائيًا، فلا يمكن استرداد شيء منها.'],
+f3:['{n} API key was found outside the app folder. Its value is hidden here and in the report.','عُثر على {n} مفتاح API خارج مجلد التطبيق. قيمته مخفية هنا وفي التقرير.'],
+f4:['Arabic text was stored in 4 different ways. AIForx read all of them. Items it could only partly read are marked, never guessed.','النص العربي كان مخزّنًا بأربع طرق مختلفة. قرأها AIForx كلها. العناصر التي قُرئت جزئيًا معلّمة ولا يُخمَّن نصها.'],
+apph:['Click a row to see that application\'s evidence.','اضغط على صف لعرض أدلة ذلك التطبيق.'],
+lg1:['Live record','سجل فعّال'],lg2:['Recovered after deletion','مستردّ بعد الحذف'],lg3:['Sensitive','حساس'],
+ench:['Encoding is how the text is saved inside the file. AIForx tries every known encoding so Arabic is never lost.','الترميز هو طريقة حفظ النص داخل الملف. يجرّب AIForx كل الترميزات المعروفة حتى لا يضيع أي نص عربي.'],wm:['What this means','ماذا يعني هذا'],
+sp1:['Choose the evidence','اختر الدليل'],sp2:['Enter the case details','أدخل بيانات القضية'],sp3:['Start the scan','ابدأ الفحص'],
+p_d:['These steps run automatically. You will see each one finish.','تعمل هذه الخطوات تلقائيًا وسترى كل خطوة وهي تكتمل.'],
+pathh:['Pick the disk image or folder you collected. AIForx will only read it.','اختر صورة القرص أو المجلد الذي جمعته. سيقرأه AIForx فقط.'],cnh:['Printed on the report.','يُطبع على التقرير.'],outh:['Results and the report are saved here.','تُحفظ هنا النتائج والتقرير.'],
+lw:['Running on a live system changes it slightly. Prefer a disk image when you can.','التشغيل على نظام يعمل يغيّره قليلًا. يُفضّل استخدام صورة قرص عند الإمكان.'],
+rdy:['Takes a few minutes. You can review the results as soon as it finishes.','يستغرق بضع دقائق. تستطيع مراجعة النتائج فور انتهائه.'],
+exp:['Exported','تم التصدير']};
+
+Object.assign(T,{
+m_file:['File','ملف'],m_view:['View','عرض'],m_help:['Help','مساعدة'],
+exp_rep:['Export report','تصدير التقرير'],exp_csv:['Export CSV','تصدير CSV'],theme:['Dark theme','المظهر الداكن'],langm:['Language','اللغة'],find:['Find','بحث'],bm:['Bookmark','إشارة مرجعية'],sc:['Keyboard shortcuts','اختصارات لوحة المفاتيح'],mv:['Previous / next item','العنصر السابق / التالي'],
+bmk:['Bookmarked','المعلّمة'],keys:['Sensitive keys','المفاتيح الحساسة'],apps:['Applications','التطبيقات'],an2:['Analysis','التحليل'],tl:['Timeline','الخط الزمني'],h_it:['Items','العناصر'],o_enc:['Encodings observed','الترميزات المرصودة'],
+tl_d:['Events per application. Click a point to open the item.','الأحداث لكل تطبيق. اضغط على نقطة لفتح العنصر.'],o_ba:['Hash before = after','البصمة قبل = بعد'],
+ro1:['Bookmarked items only','العناصر المعلّمة فقط'],ro2:['Include hash table','تضمين جدول البصمات'],ro3:['Include audit log','تضمين سجل التدقيق'],
+cancel:['Cancel','إلغاء'],start:['Start scan','بدء الفحص'],brw:['Browse','استعراض'],open:['Open results','فتح النتائج'],close:['Close','إغلاق'],
+ready:['Ready','جاهز'],ro:['Source: read-only','المصدر: قراءة فقط'],vr:['Hashes verified','البصمات مطابقة'],sel:['{n} of {m} items','{n} من {m} عنصر'],bms:['{n} bookmarked','{n} معلّمة'],sample:['Sample data','بيانات تجريبية'],
+c_ty:['Type','النوع'],c_n:['Name','الاسم'],c_l:['Lang','اللغة'],flt:['Filter','التصفية'],flg:['Flags','الوسوم'],
+p_c:['Content','المحتوى'],p_h:['Hex','Hex'],p_m:['Metadata','البيانات الوصفية'],an:['Analysis note','ملاحظة التحليل'],nocon:['No text content. See Metadata and Hex.','لا يوجد محتوى نصي. راجع البيانات الوصفية وHex.'],
+hexi:['Decoded as {e}, first {n} bytes','مفكوك كـ {e}، أول {n} بايت']});
+const APPS=[['Ollama','0.40.16','%USERPROFILE%\\.ollama','UTF-8','s'],['LM Studio','0.4.28','%USERPROFILE%\\.lmstudio','UTF-8','g'],['GPT4All','3.10.0','%LOCALAPPDATA%\\nomic.ai\\GPT4All','UTF-16 BE','g'],['Chatbox','1.24.4','%APPDATA%\\xyz.chatboxapp.app','UTF-16 LE','s'],['Jan','v0.8.8','%APPDATA%\\Jan\\data','UTF-8','g'],['Msty Studio','2.9.12','%APPDATA%\\MstyStudio','UTF-8 + UTF-16 LE','s'],['llama.cpp','b9741','%USERPROFILE%\\llama','UTF-16 LE','u'],['AnythingLLM','v1.19.0','%APPDATA%\\anythingllm-desktop\\storage','UTF-8 + \\u','s'],['Open WebUI','v0.13.3','Docker volume','UTF-8','s'],['Backyard AI','0.37.0','%APPDATA%\\faraday','UTF-8','s']];
+
+const E=[
+{a:'Ollama',y:'chat',t:'Second chat',d:'2026-11-02 07:14',s:'%LOCALAPPDATA%\\Ollama\\db.sqlite-wal',e:'UTF-8',m:[['u','AIFORX_MARK_AR_01 مرحبا'],['a','مرحبا! كيف أقدر أساعدك؟'],['u','AIFORX_MARK_AR_04 مرحبا hello مرحبا']]},
+{a:'GPT4All',y:'chat',t:'gpt4all-3f9a.chat',d:'2026-11-02 08:02',s:'%LOCALAPPDATA%\\nomic.ai\\GPT4All\\gpt4all-<uuid>.chat',e:'UTF-16 BE',m:[['u','AIFORX_MARK_AR_02 مَرْحَبًا'],['a','أهلًا بك']],n:['Chat text is UTF-16 big endian. A UTF-8 search would miss it.','نص المحادثة بترميز UTF-16 BE. البحث بترميز UTF-8 فقط كان سيفوّته.']},
+{a:'LM Studio',y:'chat',t:'AR_05 tatweel test',d:'2026-11-02 08:40',s:'%USERPROFILE%\\.lmstudio\\conversations\\1730.conversation.json',e:'UTF-8',m:[['u','AIFORX_MARK_AR_05 مــرحــبــا'],['a','مرحبا بك']]},
+{a:'Chatbox',y:'chat',t:'AIFORX_MARK_EN_01 hello',d:'2026-11-02 09:21',s:'%APPDATA%\\xyz.chatboxapp.app\\IndexedDB\\file__0.indexeddb.leveldb\\000003.log',e:'UTF-16 LE',r:1,m:[['u','AIFORX_MARK_EN_01 hello'],['a','Hello! How can I help you?']],n:['Deleted in the application, still present in the LevelDB files.','حُذفت من التطبيق لكنها ما زالت في ملفات LevelDB.']},
+{a:'Jan',y:'chat',t:'Names with hamza',d:'2026-11-02 09:48',s:'%APPDATA%\\Jan\\data\\threads\\a41c\\messages.jsonl',e:'UTF-8',m:[['u','AIFORX_MARK_AR_06 أحمد إبراهيم آمنة'],['a','تم استلام الأسماء']]},
+{a:'Msty Studio',y:'chat',t:'Arabic-Indic digits',d:'2026-11-02 10:05',s:'%APPDATA%\\MstyStudio\\Session Storage\\000003.log',e:'UTF-16 LE',m:[['u','AIFORX_MARK_AR_03 ١٢٣٤٥ 12345'],['a','الأرقام: ١٢٣٤٥']]},
+{a:'llama.cpp',y:'chat',t:'Browser chat, localhost:8081',d:'2026-11-02 10:33',s:'Chrome\\User Data\\Profile 2\\IndexedDB\\http_localhost_8081.indexeddb.leveldb\\000005.ldb',e:'UTF-16 LE',p:1,m:[['u','AIFORX_MARK_AR_01 مرحبا'],['u','AIFORX_MARK_AR_04 [Arabic part not recovered]']],n:['Found in browser Profile 2, not in the llama.cpp folder. Only the marker was recovered for AR_04.','وُجدت في Profile 2 للمتصفح وليس في مجلد llama.cpp. لم يُسترد سوى المعرّف في AR_04.']},
+{a:'AnythingLLM',y:'chat',t:'Deleted workspace chat',d:'2026-11-02 11:10',s:'%APPDATA%\\anythingllm-desktop\\storage\\anythingllm.db',e:'UTF-8 + \\u',r:1,m:[['u','AIFORX_MARK_AR_03 \u0661\u0662\u0663\u0664\u0665 12345']],n:['JSON-escaped (\\u) Arabic was decoded to readable text.','تم فك العربية المُهرّبة بصيغة \\u إلى نص مقروء.']},
+{a:'Open WebUI',y:'chat',t:'Deleted chat',d:'2026-11-02 11:45',s:'Docker volume\\data\\webui.db',e:'UTF-8',r:1,m:[['u','AIFORX_MARK_EN_01 hello'],['a','Hello!']]},
+{a:'Backyard AI',y:'chat',t:'AIFORX_MARK_EN_01 hello',d:'2026-11-02 12:02',s:'%APPDATA%\\faraday\\db.sqlite (free pages)',e:'UTF-8',r:1,m:[['u','AIFORX_MARK_EN_01 hello']],n:['Not a live row. Found in unused pages (388 free pages).','ليست سجلًا فعّالًا. وُجدت في صفحات غير مستخدمة (388 صفحة حرة).']},
+{a:'Open WebUI',y:'media',t:'صورة_AIFORX_IMG_02.png',d:'2026-11-02 11:50',s:'uploads\\5d2e_صورة_AIFORX_IMG_02.png',e:'Binary',n:['Copy stored: identical bytes, linked to its chat.','نسخة محفوظة: بايتات مطابقة، ومرتبطة بمحادثتها.']},
+{a:'LM Studio',y:'media',t:'وثيقة_AIFORX_DOC_AR_02.txt',d:'2026-11-02 08:44',s:'%USERPROFILE%\\.lmstudio\\user-files\\1731 - 1.txt',e:'UTF-8',n:['Document copy stored with a metadata file.','نسخة المستند محفوظة مع ملف بيانات وصفية.']},
+{a:'AnythingLLM',y:'media',t:'AIFORX_IMG_01.png',d:'2026-11-02 11:14',s:'%APPDATA%\\anythingllm-desktop\\storage\\anythingllm.db',e:'Embedded',n:['Image embedded inside the database text.','الصورة مدمجة داخل نص قاعدة البيانات.']},
+{a:'Ollama',y:'log',t:'server.log',d:'2026-11-02 07:30',s:'%LOCALAPPDATA%\\Ollama\\server.log',e:'UTF-8',n:['Model download record survives ollama rm.','سجل تنزيل النموذج يبقى بعد حذفه بالأمر ollama rm.']},
+{a:'LM Studio',y:'log',t:'download-jobs-info.json',d:'2026-11-02 08:15',s:'%USERPROFILE%\\.lmstudio\\.internal\\download-jobs-info.json',e:'UTF-8',n:['Hugging Face source and SHA-256 survive model deletion.','مصدر Hugging Face وبصمة SHA-256 تبقيان بعد حذف النموذج.']},
+{a:'llama.cpp',y:'log',t:'LLAMA-SERVER.EXE Prefetch',d:'2026-11-02 10:30',s:'C:\\Windows\\Prefetch\\LLAMA-SERVER.EXE.pf',e:'Binary',n:['Proves the program ran, even though it keeps no chat.','يثبت أن البرنامج عمل، رغم أنه لا يحتفظ بأي محادثة.']},
+{a:'Jan',y:'key',t:'openai.jan-providers',d:'2026-11-02 09:50',s:'Windows Credential Manager',e:'Credential',n:['API key found outside the data folder. Value: sk-••••••••••••0001','مفتاح API وُجد خارج مجلد البيانات. القيمة: sk-••••••••••••0001']}];
+
+const $=s=>document.querySelector(s),t=k=>T[k][L=='en'?0:1];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hx=s=>{let h=2166136261,o='';for(let i=0;i<8;i++){for(const c of s+i){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}o+=h.toString(16).padStart(8,'0')}return o};
+const lg=x=>{x=x.replace(/AIFORX_[A-Z0-9_]+/g,'');const a=/[\u0600-\u06FF]/.test(x),e=/[A-Za-z]/.test(x);return a&&e?'AR+EN':a?'AR':'EN'};
+let TH=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',L='en',V='dash',sel=0,TAB='c',MO='',PH='300px',F={a:'',y:'',d:'',r:0,b:0,q:''},S={k:'d',r:1},BM=new Set([3,16]),RO={b:0,h:1,a:1};
+const SRC=hx('LAB-2026-001-source');
+E.forEach((e,i)=>{e.i=i;e.h=hx(e.s+e.t);e.l=lg(e.m?e.m.map(x=>x[1]).join(' '):e.t);e.f=(e.r?4:0)+(e.p?2:0)+(e.y=='key'?1:0)});
+const cnt=a=>E.filter(e=>e.a==a).length;
+const vis=()=>{const q=F.q.toLowerCase();return E.filter(e=>(!F.a||e.a==F.a)&&(!F.y||e.y==F.y)&&(!F.d||e.d.slice(0,10)>=F.d)&&(!F.r||e.r)&&(!F.b||BM.has(e.i))&&(!q||(e.t+e.s+e.a+(e.m||[]).map(m=>m[1]).join(' ')).toLowerCase().includes(q))).sort((a,b)=>{const x=a[S.k],y=b[S.k];return(x>y?1:x<y?-1:0)*S.r})};
+const flags=e=>(e.r?`<b class="fl a" title="${t('recT')}">R</b>`:'')+(e.p?`<b class="fl a" title="${t('part')}">P</b>`:'')+(e.y=='key'?`<b class="fl r" title="${t('sens')}">K</b>`:'');
+function csv(){const r=[['app','type','title','time_utc','source','encoding','recovered','sha256'],...E.map(e=>[e.a,e.y,e.t,e.d,e.s,e.e,e.r?'yes':'no',hx(e.s+e.t)])];
+const u=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));
+const a=document.createElement('a');a.href=u;a.download='AIForx_LAB-2026-001.csv';a.click();toast(t('exp'))}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+
+const MN=()=>({file:[[t('scan')+'...','Alt+N','scanDlg()'],[t('exp_rep'),'Alt+5',"go('report')"],[t('exp_csv'),'','csv()']],
+view:[[t('dash'),'Alt+1',"go('dash')"],[t('evid'),'Alt+2',"go('evid')"],[t('tl'),'Alt+3',"go('tl')"],[t('integ'),'Alt+4',"go('integ')"],[t('report'),'Alt+5',"go('report')"],0,[t('theme'),'Alt+T','tg()'],[t('langm')+': '+(L=='en'?'العربية':'English'),'Alt+L','setL()']],
+help:[[t('sc'),'F1','keys()']]});
+function draw(){const d=document.documentElement;d.dataset.theme=TH;d.lang=L;d.dir=L=='en'?'ltr':'rtl';
+$('#tbar').innerHTML=`<span class="lo">AI</span><b>AIForx</b><span class="mu">LAB-2026-001</span><span class="wc"><i>&#8211;</i><i>&#9633;</i><i class="x">&#10005;</i></span>`;
+$('#mbar').innerHTML=Object.entries(MN()).map(([k,it])=>`<div class="mw"><button onclick="event.stopPropagation();MO=MO=='${k}'?'':'${k}';draw()">${t('m_'+k)}</button>${MO==k?`<div class="pop">${it.map(m=>m?`<div class="mi" onclick="MO='';${m[2]};draw()"><span>${m[0]}</span><kbd>${m[1]}</kbd></div>`:'<div class="ms"></div>').join('')}</div>`:''}</div>`).join('');
+$('#tool').innerHTML=`<button class="bt pri" onclick="scanDlg()" title="Alt+N">${t('go')}</button><i class="sep"></i><button class="bt" onclick="go('report')">${t('exp_rep')}</button><button class="bt" onclick="csv()">${t('exp_csv')}</button><div class="sr"><input id="sq" placeholder="${t('q')} (Ctrl+F)" value="${esc(F.q)}" oninput="sq(this.value)"></div><button class="bt" onclick="setL()" title="Alt+L">${L=='en'?'ع':'EN'}</button><button class="bt" onclick="tg()" title="Alt+T">${TH=='dark'?'&#9728;':'&#9790;'}</button>`;
+$('#tree').innerHTML=tree();rm();stat()}
+function rm(){$('#main').innerHTML=VW[V]();if(V=='evid')grid()}
+function tree(){const ev=V=='evid',n=(a,l,c,on,i)=>`<div class="tn ${i?'i':''} ${on?'on':''}" onclick="${a}"><span>${l}</span>${c!=null?`<em>${c}</em>`:''}</div>`;
+return `<div class="th">${t('case')} LAB-2026-001</div>${n("go('dash')",t('dash'),null,V=='dash')}${n("fv({})",t('evid'),E.length,ev&&!F.a&&!F.y&&!F.r&&!F.b)}${n("fv({r:1})",t('rec'),E.filter(e=>e.r).length,ev&&F.r,1)}${n("fv({b:1})",t('bmk'),BM.size,ev&&F.b,1)}${n("fv({y:'key'})",t('keys'),E.filter(e=>e.y=='key').length,ev&&F.y=='key',1)}
+<div class="tg">${t('apps')}</div>${APPS.map(a=>n(`fv({a:'${a[0]}'})`,a[0],cnt(a[0]),ev&&F.a==a[0],1)).join('')}
+<div class="tg">${t('an2')}</div>${n("go('tl')",t('tl'),null,V=='tl')}${n("go('integ')",t('integ'),null,V=='integ')}${n("go('report')",t('report'),null,V=='report')}
+<div class="lgd"><div><b class="fl a">R</b>${t('recT')}</div><div><b class="fl a">P</b>${t('part')}</div><div><b class="fl r">K</b>${t('sens')}</div></div>`}
+function go(k){V=k;draw()}
+function fv(o){F={a:'',y:'',d:'',r:0,b:0,q:'',...o};V='evid';draw()}
+function sq(v){F.q=v;if(V!='evid'){V='evid';draw();const i=$('#sq');i.focus();i.setSelectionRange(99,99)}else grid()}
+function setL(){L=L=='en'?'ar':'en';draw()}function tg(){TH=TH=='dark'?'light':'dark';draw()}
+function srt(k){S=S.k==k?{k,r:-S.r}:{k,r:1};rm()}
+function pick(i){sel=i;document.querySelectorAll('#gb tr').forEach(r=>r.classList.toggle('on',r.id=='r'+i));prev()}
+function bm(i){BM.has(i)?BM.delete(i):BM.add(i);$('#tree').innerHTML=tree();grid()}
+function stat(){const n=V=='evid'?vis().length:E.length;$('#stat').innerHTML=`<span>${t('ready')}</span>${V=='evid'?`<span>${t('sel').replace('{n}',n).replace('{m}',E.length)}</span>`:''}${BM.size?`<span>${t('bms').replace('{n}',BM.size)}</span>`:''}<span class="r"><span>${t('ro')}</span><span class="gn">&#10003; ${t('vr')}</span><span>${t('sample')}</span></span>`}
+function vDash(){const rc=E.filter(e=>e.r).length,ky=E.filter(e=>e.y=='key').length,mx=Math.max(...APPS.map(a=>cnt(a[0]))),en={};E.forEach(e=>en[e.e]=(en[e.e]||0)+1);
+const bars=r=>r.map(([l,n,c])=>`<div class="bar"><span>${l}</span><i style="inline-size:${n*15}px;${c?'background:'+c:''}"></i><em>${n}</em></div>`).join('');
+return `<div class="pg"><div class="strip">${[[APPS.length,'k1',''],[E.length,'k2',''],[rc,'k3','am'],[ky,'k4','rd'],[BM.size,'bmk','']].map(([n,k,c])=>`<div><b class="${c}">${n}</b><span>${t(k)}</span></div>`).join('')}<div><span class="gn">&#10003; ${t('seal')}</span><code>SHA-256 ${SRC.slice(0,24)}...</code><span>${t('o_ba')}</span></div></div>
+<div class="two"><div class="pn"><h3>${t('t1')}</h3><table class="g"><thead><tr><th>${t('h1')}</th><th>${t('h2')}</th><th>${t('h3')}</th><th>${t('h4')}</th><th>${t('h_it')}</th><th>${t('h5')}</th></tr></thead><tbody>${APPS.map(a=>`<tr onclick="fv({a:'${a[0]}'})"><td><b>${a[0]}</b></td><td class="mono">${a[1]}</td><td class="mono">${esc(a[2])}</td><td>${a[3]}</td><td><span class="mbr"><i style="inline-size:${cnt(a[0])/mx*100}%"></i></span>${cnt(a[0])}</td><td class="${a[4]=='s'?'am':'mu'}">${t(a[4])}</td></tr>`).join('')}</tbody></table></div>
+<div class="pn"><h3>${t('o_enc')}</h3>${bars(Object.entries(en).map(([k,n])=>[k,n]))}<h3>${t('c2')}</h3>${bars(['chat','media','log','key'].map(k=>[t(k),E.filter(e=>e.y==k).length,k=='key'?'var(--rd)':'']))}</div></div></div>`}
+function vEvid(){const th=(k,l)=>`<th onclick="srt('${k}')">${t(l)}${S.k==k?(S.r>0?' &#9650;':' &#9660;'):''}</th>`;
+return `<div class="fb"><b>${t('flt')}</b><span>${F.a||t('fa')}</span><select onchange="F.y=this.value;grid()"><option value="">${t('ft')}</option>${['chat','media','log','key'].map(k=>`<option value="${k}" ${F.y==k?'selected':''}>${t(k)}</option>`).join('')}</select><label>${t('fd')} <input type="date" value="${F.d}" onchange="F.d=this.value;grid()"></label><button class="bt sm" onclick="fv({})">${t('clr')}</button></div>
+<div class="gw"><table class="g"><thead><tr><th></th><th onclick="srt('f')">&#9873;</th>${th('d','tm')}${th('a','h1')}${th('y','c_ty')}${th('t','c_n')}${th('e','enc')}${th('l','c_l')}<th>${t('hs')}</th></tr></thead><tbody id="gb"></tbody></table></div><div class="sp" onmousedown="drag(event)"></div><div id="pv" style="block-size:${PH}"></div>`}
+function grid(){const l=vis();if(!l.find(e=>e.i==sel))sel=l.length?l[0].i:-1;
+$('#gb').innerHTML=l.length?l.map(e=>`<tr id="r${e.i}" class="${e.i==sel?'on':''}" onclick="pick(${e.i})"><td class="stc" onclick="event.stopPropagation();bm(${e.i})">${BM.has(e.i)?'&#9733;':'&#9734;'}</td><td>${flags(e)}</td><td class="mono">${e.d}</td><td>${e.a}</td><td>${t(e.y)}</td><td><bdi>${esc(e.t)}</bdi></td><td>${e.e}</td><td>${e.l}</td><td class="mono">${e.h.slice(0,16)}</td></tr>`).join(''):`<tr><td colspan="9" class="mu" style="padding:16px">${t('none')}</td></tr>`;
+prev();stat()}
+function prev(){const e=E[sel],el=$('#pv');if(!el)return;if(!e){el.innerHTML=`<div class="pb mu">${t('pick')}</div>`;return}
+el.innerHTML=`<div class="tabs"><b class="pt" dir="auto">${esc(e.t)}</b>${['c','h','m'].map(k=>`<button class="tab ${TAB==k?'on':''}" onclick="TAB='${k}';prev()">${t('p_'+k)}</button>`).join('')}</div><div class="pb">${TAB=='c'?cont(e):TAB=='h'?hexv(e):meta(e)}</div>`}
+const cont=e=>`${e.m?e.m.map(([r,x])=>`<div class="mg"><span class="mu">${t(r=='u'?'user':'ai')}<i class="lt">${lg(x)}</i></span><p dir="auto">${esc(x)}</p></div>`).join(''):`<p class="mu" style="margin:0">${t('nocon')}</p>`}${e.n?`<div class="nt"><b>${t('an')}</b><br>${e.n[L=='en'?0:1]}</div>`:''}`;
+function hexv(e){const s=e.m?e.m.map(x=>x[1]).join('\n'):e.t,u=[],w=/UTF-16/.test(e.e);
+if(w){const le=/LE/.test(e.e);for(let i=0;i<s.length&&u.length<192;i++){const c=s.charCodeAt(i);le?u.push(c&255,c>>8):u.push(c>>8,c&255)}}else u.push(...new TextEncoder().encode(s).slice(0,192));
+const r=[];for(let o=0;o<u.length;o+=16){const c=u.slice(o,o+16);r.push(o.toString(16).padStart(8,'0')+'  '+c.map(b=>b.toString(16).padStart(2,'0')).join(' ').padEnd(47)+'  '+c.map(b=>b>31&&b<127?String.fromCharCode(b):'.').join(''))}
+return `<p class="mu" style="margin:0 0 6px">${t('hexi').replace('{e}',w?e.e:'UTF-8').replace('{n}',u.length)}</p><pre class="hex">${esc(r.join('\n'))}</pre>`}
+const meta=e=>`<table class="g mt">${[[t('h1'),e.a],[t('c_ty'),t(e.y)],[t('tm'),e.d],[t('src'),e.s],[t('enc'),e.e],[t('c_l'),e.l],[t('hs'),e.h],[t('flg'),[e.r&&t('recT'),e.p&&t('part'),e.y=='key'&&t('sens')].filter(Boolean).join(' / ')||'-'],[t('bm'),BM.has(e.i)?'&#9733;':'-']].map(([k,v])=>`<tr><td>${k}</td><td class="${/^[0-9a-f]{64}$|\\|:/.test(v)?'mono':''}">${/^[0-9a-f]{64}$/.test(v)||k==t('src')?`<code>${esc(v)}</code>`:esc(v).replace('&amp;#9733;','&#9733;')}</td></tr>`).join('')}</table>`;
+function drag(e){const p=$('#pv'),y0=e.clientY,h0=p.offsetHeight,mv=m=>{PH=Math.max(120,h0-(m.clientY-y0))+'px';p.style.blockSize=PH},up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up)};addEventListener('mousemove',mv);addEventListener('mouseup',up);e.preventDefault()}
+function vTl(){const ts=E.map(e=>new Date(e.d.replace(' ','T')+'Z').getTime()),mn=Math.min(...ts),mx=Math.max(...ts),sp=mx-mn,ps=x=>(x-mn)/sp*94+3,tk=[];for(let x=Math.ceil(mn/36e5)*36e5;x<=mx;x+=36e5)tk.push(x);
+const g=tk.map(x=>`<i class="tk" style="left:${ps(x)}%"></i>`).join('');
+return `<div class="pg"><p class="mu" style="margin-top:0">${t('tl_d')}</p><div class="tlr"><span></span><div class="tlx">${tk.map(x=>`<span class="tk" style="left:${ps(x)}%">${new Date(x).toISOString().slice(11,16)}</span>`).join('')}</div></div>${APPS.map(a=>`<div class="tlr"><b>${a[0]}</b><div class="tlx">${tk.map(x=>`<i class="tk" style="left:${ps(x)}%"></i>`).join('')}${E.filter(e=>e.a==a[0]).map(e=>`<button class="dt ${e.r?'a':e.y=='key'?'r':''}" style="left:${ps(ts[e.i])}%" title="${esc(e.t)} ${e.d}" onclick="sel=${e.i};fv({})"></button>`).join('')}</div></div>`).join('')}</div>`}
+function vInteg(){return `<div class="pg"><div class="strip"><div><span>${t('i1')}</span><code>${SRC}</code></div><div><span>${t('i2')}</span><code>${SRC}</code></div><div><b class="gn">&#10003; ${t('ok')}</b></div></div>
+<div class="two" style="grid-template-columns:1.5fr 1fr"><div class="pn"><h3>${t('i3')}</h3><table class="g"><thead><tr><th>${t('h6')}</th><th>SHA-256</th><th></th></tr></thead><tbody>${E.map(e=>`<tr><td dir="auto">${esc(e.t)}</td><td class="mono hh">${e.h}</td><td class="gn">&#10003;</td></tr>`).join('')}</tbody></table></div>
+<div class="pn"><h3>${t('i4')}</h3><table class="g"><thead><tr><th>${t('h7')}</th><th>${t('h8')}</th><th>${t('h9')}</th></tr></thead><tbody>${[0,1,2,3,4,5,6,7].map(i=>`<tr><td class="mono">12:0${i}:2${i}</td><td>${t('st'+i)}</td><td class="gn">${t('ok')}</td></tr>`).join('')}</tbody></table></div></div></div>`}
+function vRep(){const it=E.filter(e=>!RO.b||BM.has(e.i)),rc=E.filter(e=>e.r).length,b=k=>`<h3><span>${T[k][0]}</span><span dir="rtl">${T[k][1]}</span></h3>`,ck=(k,l)=>`<label><input type="checkbox" ${RO[k]?'checked':''} onchange="RO.${k}=this.checked?1:0;rm()">${t(l)}</label>`;
+return `<div class="fb ropt">${ck('b','ro1')}${ck('h','ro2')}${ck('a','ro3')}<span style="margin-inline-start:auto;display:flex;gap:8px"><button class="bt pri" onclick="print()">${t('pdf')}</button><button class="bt" onclick="csv()">${t('xls')}</button></span></div>
+<div class="pg paper"><div class="sheet" dir="ltr"><div class="sh"><b>AIForx ${T.r1[0]}</b><b dir="rtl">${T.r1[1]}</b></div><p class="mu">LAB-2026-001 / Inv. A. Examiner / 2026-11-02</p>${b('r2')}<p>${APPS.length} applications, ${E.length} evidence items, ${rc} recovered from unused space.</p><p dir="rtl">${APPS.length} تطبيقات، ${E.length} عنصر دليل، ${rc} مستردّة من المساحة غير المستخدمة.</p>
+${b('r3')}<table class="g"><thead><tr><th>#</th><th>${T.h1[0]} / ${T.h1[1]}</th><th>${T.r3[0]}</th><th>${T.tm[0]}</th>${RO.h?'<th>SHA-256</th>':''}</tr></thead><tbody>${it.length?it.map((e,k)=>`<tr><td>${k+1}</td><td>${e.a}</td><td dir="auto">${esc(e.t)}</td><td class="mono">${e.d}</td>${RO.h?`<td class="mono hh">${e.h.slice(0,24)}...</td>`:''}</tr>`).join(''):`<tr><td colspan="5" class="mu">${t('none')}</td></tr>`}</tbody></table>
+${RO.a?b('i4')+`<table class="g"><tbody>${[0,1,2,3].map(i=>`<tr><td class="mono">12:0${i}:2${i}</td><td>${T['st'+i][0]}</td><td dir="rtl">${T['st'+i][1]}</td></tr>`).join('')}</tbody></table>`:''}
+${b('r4')}<p>${T.r4t[0]}</p><p dir="rtl">${T.r4t[1]}</p></div></div>`}
+const VW={dash:vDash,evid:vEvid,tl:vTl,integ:vInteg,report:vRep};
+function scanDlg(){const d=$('#dlg');d.innerHTML=`<div class="dh">${t('scan')}</div><div class="db" id="sd"><div class="rg">${[1,2,3].map(i=>`<label><input type="radio" name="sr" ${i==1?'checked':''} onchange="$('#lw').hidden=${i!=3}"><span><b>${t('src'+i)}</b><br><span class="mu">${t('src'+i+'d')}</span></span></label>`).join('')}</div><div class="nt" id="lw" hidden>${t('lw')}</div>
+<label class="f">${t('path')}<span class="row"><input class="mono" value="D:\\evidence\\LAB-2026-001.E01"><button class="bt">${t('brw')}</button></span></label>
+<div class="c2"><label class="f">${t('cn')}<input value="LAB-2026-001"></label><label class="f">${t('en')}<input value="Inv. A. Examiner"></label></div>
+<label class="f">${t('out')}<span class="row"><input class="mono" value="D:\\cases\\LAB-2026-001"><button class="bt">${t('brw')}</button></span></label></div>
+<div class="df"><button class="bt" onclick="$('#dlg').close()">${t('cancel')}</button><button class="bt pri" id="go1" onclick="run()">${t('start')}</button></div>`;d.showModal()}
+function run(){$('#sd').innerHTML=`<div class="pbar"><i id="pf"></i></div>${[0,1,2,3,4,5,6,7].map(i=>`<div class="sti" id="s${i}"><u>&#9675;</u>${t('st'+i)}</div>`).join('')}`;const b=$('#go1');b.disabled=true;b.textContent=t('busy')+'...';let i=0;
+const n=setInterval(()=>{if(i>0){$('#s'+(i-1)).className='sti ok';$('#s'+(i-1)).firstChild.textContent='\u2713'}$('#pf').style.inlineSize=i/8*100+'%';
+if(i>7){clearInterval(n);b.disabled=false;b.textContent=t('open');b.onclick=()=>{$('#dlg').close();go('dash');toast(t('done'))};return}
+$('#s'+i).className='sti run';$('#s'+i).firstChild.textContent='\u25CF';i++},600)}
+function keys(){const d=$('#dlg'),r=[['Alt+1 ... 5',t('dash')+' / '+t('evid')+' / '+t('tl')+' / '+t('integ')+' / '+t('report')],['Alt+N',t('scan')],['Ctrl+F',t('find')],['\u2191 \u2193',t('mv')],['B',t('bm')],['Alt+T',t('theme')],['Alt+L',t('langm')],['F1',t('sc')]];
+d.innerHTML=`<div class="dh">${t('sc')}</div><div class="db"><table class="g">${r.map(([k,v])=>`<tr><td class="mono" style="inline-size:130px"><b>${k}</b></td><td>${v}</td></tr>`).join('')}</table></div><div class="df"><button class="bt pri" onclick="$('#dlg').close()">${t('close')}</button></div>`;d.showModal()}
+addEventListener('click',()=>{if(MO){MO='';draw()}});
+addEventListener('keydown',e=>{if($('#dlg').open)return;const inp=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+if(e.altKey&&/^Digit[1-5]$/.test(e.code)){e.preventDefault();go(['dash','evid','tl','integ','report'][e.code[5]-1])}
+else if(e.altKey&&e.code=='KeyN'){e.preventDefault();scanDlg()}else if(e.altKey&&e.code=='KeyT'){e.preventDefault();tg()}else if(e.altKey&&e.code=='KeyL'){e.preventDefault();setL()}
+else if((e.ctrlKey||e.metaKey)&&e.code=='KeyF'){e.preventDefault();$('#sq').focus()}else if(e.key=='F1'){e.preventDefault();keys()}else if(e.key=='Escape'&&MO){MO='';draw()}
+else if(V=='evid'&&!inp){const l=vis(),k=l.findIndex(x=>x.i==sel);
+if(e.key=='ArrowDown'&&k<l.length-1){e.preventDefault();pick(l[k+1].i);$('#r'+sel).scrollIntoView({block:'nearest'})}
+else if(e.key=='ArrowUp'&&k>0){e.preventDefault();pick(l[k-1].i);$('#r'+sel).scrollIntoView({block:'nearest'})}
+else if(e.key.toLowerCase()=='b'&&sel>=0)bm(sel)}});
+draw();
+</script>
+</body>
+</html>
